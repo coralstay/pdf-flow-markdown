@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "repository": "coralstay/pdf-flow-markdown",
+  "project_type": "cli_engine",
+  "mode": "tool",
+  "documents": {
+    "architecture": "docs/adr/0001-reading-flow-standards-and-ir-schema.md",
+    "cli_contract": "docs/cli-contract.md",
+    "cicd": "docs/cicd-guide.md",
+    "security": "docs/security-boundary.md",
+    "docs_index": "docs/README.md",
+    "verification": "docs/docsync/VERIFICATION.md",
+    "references": "references/README.md",
+    "benchmark": "docs/adr/0002-evaluation-benchmark-and-engine-comparison.md"
+  },
+  "readme_format": {
+    "files": [
+      "README.md"
+    ],
+    "check_summary_card": true,
+    "check_sections": true,
+    "forbid_heading_emoji": true,
+    "check_relative_links": true,
+    "check_tables": true
+  },
+  "facts_output": "docs/docsync/facts.v1.json",
+  "evidence_output": "docs/docsync/evidence.v1.json",
+  "verification_doc": "docs/docsync/VERIFICATION.md",
+  "legacy_dir": "docs/.legacy"
+}
