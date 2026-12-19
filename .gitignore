@@ -1,0 +1,37 @@
+# ---
+# title: .gitignore
+# description: 'pdf-flow-markdown 로컬 평가용 저작권 PDF·EPUB·환경 비밀·빌드 산출물·백업 파일 격리 규칙'
+# authors: [coralstay]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-19'
+# updated_date: '2026-12-19'
+# ---
+
+# Copyrighted books and local evaluation inputs (NEVER commit)
+*.pdf
+*.epub
+*.djvu
+local-corpus/
+data/private/
+references/books/
+references/official-docs/
+references/oss-src/
+
+# Quarantined backups and secrets
+*.bak
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# Python / OS / IDE artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store

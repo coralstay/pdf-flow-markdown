@@ -1,0 +1,13 @@
+# ---
+# title: .gitleaks.toml
+# description: 'pdf-flow-markdown 전체 커밋 이력 비밀 유출 차단 규칙'
+# authors: [coralstay]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-19'
+# updated_date: '2026-12-19'
+# ---
+title = "pdf-flow-markdown Gitleaks Configuration"
+
+[extend]
+useDefault = true

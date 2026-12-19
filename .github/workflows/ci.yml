@@ -1,0 +1,74 @@
+# ---
+# title: .github/workflows/ci
+# description: 'pdf-flow-markdown의 Gitleaks 비밀 스캔, actionlint 워크플로 검사, flow.ir.v1 스키마·불변식·채점 하네스 단위 테스트를 자동 검증하는 CI 워크플로'
+# authors: [coralstay]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-19'
+# updated_date: '2026-12-19'
+# ---
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-spec-and-guards:
+    name: Verify Spec, Guards & Security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run gitleaks secret scan (full git history)
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lint GitHub Actions workflows (actionlint v1.7.12, SHA-256 verified)
+        run: |
+          ACTIONLINT_SHA256="8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+          TARBALL="$RUNNER_TEMP/actionlint.tar.gz"
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz" -o "$TARBALL"
+          echo "${ACTIONLINT_SHA256}  ${TARBALL}" | sha256sum -c -
+          tar -xzf "$TARBALL" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" .github/workflows/*.yml
+
+      - name: Block copyrighted binary documents and quarantined backup files
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+          import importlib.machinery, importlib.util
+
+          loader = importlib.machinery.SourceFileLoader("pre_push", ".githooks/pre-push")
+          spec = importlib.util.spec_from_loader(loader.name, loader)
+          mod = importlib.util.module_from_spec(spec)
+          loader.exec_module(mod)
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          blocked = mod.find_forbidden_paths(tracked)
+          if blocked:
+              print("BLOCKED FORBIDDEN PATHS:", blocked, file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: {len(tracked)} tracked files verified clean")
+          PY
+
+      - name: Run unit tests, flow.ir.v1 schema validation, and benchmark harness smoke test
+        run: |
+          python3 -m unittest discover -s scripts -p "test_*.py" -v
+          python3 scripts/validate_flow_ir.py spec/examples/sample-two-column-crosspage.flow.v1.json
+          python3 scripts/eval_flow_benchmark.py \
+            spec/examples/sample-two-column-crosspage.flow.v1.json \
+            spec/examples/sample-two-column-crosspage.flow.v1.json

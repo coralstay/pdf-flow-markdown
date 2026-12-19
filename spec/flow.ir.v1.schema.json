@@ -1,0 +1,643 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coralstay.github.io/pdf-flow-markdown/spec/flow.ir.v1.schema.json",
+  "title": "pdf-flow-markdown Flow Intermediate Representation v1 (flow.ir.v1)",
+  "description": "Standard-aligned reading-flow intermediate representation mapping ISO 32000-2 / ISO 14289-2 (PDF/UA-2), PAGE XML ReadingOrder, W3C DPUB-ARIA 1.1 / WAI-ARIA 1.2, NISO Z39.96 (BITS), DocLayNet + DoclingDocument, and Dublin Core (ISO 15836).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_meta",
+    "pages",
+    "blocks",
+    "reading_order",
+    "section_tree"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "flow.ir.v1"
+    },
+    "document_meta": {
+      "$ref": "#/$defs/DocumentMeta"
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/PageGeometry"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/FlowBlock"
+      }
+    },
+    "reading_order": {
+      "$ref": "#/$defs/ReadingOrder"
+    },
+    "section_tree": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SectionNode"
+      }
+    }
+  },
+  "$defs": {
+    "DocumentMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "title",
+        "creator",
+        "language",
+        "source_sha256",
+        "page_count",
+        "engine"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creator": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "page_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "engine": {
+          "$ref": "#/$defs/EngineInfo"
+        }
+      }
+    },
+    "EngineInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "model_id",
+        "llm_postprocess"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "llm_postprocess": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PageGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_no",
+        "width_pt",
+        "height_pt",
+        "dpi",
+        "input_mode",
+        "status",
+        "failure_reason"
+      ],
+      "properties": {
+        "page_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "width_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dpi": {
+          "type": "integer",
+          "minimum": 72
+        },
+        "input_mode": {
+          "type": "string",
+          "enum": [
+            "image_only",
+            "hybrid_text_and_image",
+            "synthetic"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "partial_low_confidence",
+            "failed"
+          ]
+        },
+        "failure_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "BoundingBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "l",
+        "t",
+        "r",
+        "b",
+        "coord_origin"
+      ],
+      "properties": {
+        "l": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "t": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "r": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "b": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "coord_origin": {
+          "const": "TOPLEFT"
+        }
+      }
+    },
+    "ProvenanceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_no",
+        "bbox",
+        "charspan",
+        "confidence"
+      ],
+      "properties": {
+        "page_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/BoundingBox"
+        },
+        "charspan": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "TableCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row",
+        "col",
+        "row_span",
+        "col_span",
+        "is_header",
+        "text"
+      ],
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "col": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_span": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "col_span": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "is_header": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "BlockContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "text",
+        "language",
+        "table_cells"
+      ],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "markdown_fragment",
+            "code",
+            "latex",
+            "table_grid",
+            "image_ref"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "table_cells": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TableCell"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "BlockReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref_type",
+        "target_block_id"
+      ],
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "enum": [
+            "footnote",
+            "caption_of",
+            "figure_ref",
+            "table_ref",
+            "aside_anchor",
+            "section_ref"
+          ]
+        },
+        "target_block_id": {
+          "type": "string",
+          "pattern": "^b_[0-9]{4,8}$"
+        }
+      }
+    },
+    "FlowBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block_id",
+        "content_layer",
+        "layout_class",
+        "semantic_role",
+        "heading_level",
+        "section_id",
+        "content",
+        "provenance",
+        "needs_human_review",
+        "review_reason",
+        "continues_from",
+        "continues_to",
+        "references"
+      ],
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "pattern": "^b_[0-9]{4,8}$"
+        },
+        "content_layer": {
+          "type": "string",
+          "enum": [
+            "body",
+            "furniture",
+            "background",
+            "notes",
+            "invisible"
+          ]
+        },
+        "layout_class": {
+          "type": "string",
+          "enum": [
+            "title",
+            "section_header",
+            "text",
+            "list_item",
+            "table",
+            "formula",
+            "picture",
+            "caption",
+            "footnote",
+            "page_header",
+            "page_footer",
+            "code"
+          ]
+        },
+        "semantic_role": {
+          "type": "string",
+          "enum": [
+            "document_title",
+            "doc-part",
+            "doc-chapter",
+            "section_heading",
+            "paragraph",
+            "list_item",
+            "code_block",
+            "table",
+            "formula",
+            "figure",
+            "caption",
+            "complementary",
+            "doc-tip",
+            "doc-notice",
+            "doc-example",
+            "doc-pullquote",
+            "doc-footnote",
+            "doc-endnote",
+            "doc-pagebreak",
+            "artifact"
+          ]
+        },
+        "heading_level": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 6
+        },
+        "section_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sec_[0-9]{3,6}$"
+        },
+        "content": {
+          "$ref": "#/$defs/BlockContent"
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ProvenanceItem"
+          }
+        },
+        "needs_human_review": {
+          "type": "boolean"
+        },
+        "review_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "continues_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^b_[0-9]{4,8}$"
+        },
+        "continues_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^b_[0-9]{4,8}$"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BlockReference"
+          }
+        }
+      }
+    },
+    "ReadingOrderItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "ref_kind",
+        "ref_id"
+      ],
+      "properties": {
+        "index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ref_kind": {
+          "type": "string",
+          "enum": [
+            "block",
+            "group"
+          ]
+        },
+        "ref_id": {
+          "type": "string",
+          "pattern": "^(b_[0-9]{4,8}|g_[a-z0-9_]{2,48})$"
+        }
+      }
+    },
+    "ReadingOrderGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group_id",
+        "group_type",
+        "semantic_role",
+        "caption",
+        "anchor_after_block_id",
+        "items"
+      ],
+      "properties": {
+        "group_id": {
+          "type": "string",
+          "pattern": "^g_[a-z0-9_]{2,48}$"
+        },
+        "group_type": {
+          "type": "string",
+          "enum": [
+            "ordered",
+            "unordered"
+          ]
+        },
+        "semantic_role": {
+          "type": "string",
+          "enum": [
+            "main_flow",
+            "column",
+            "aside_group",
+            "footnote_group",
+            "figure_group",
+            "section_flow"
+          ]
+        },
+        "caption": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "anchor_after_block_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^b_[0-9]{4,8}$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ReadingOrderItem"
+          }
+        }
+      }
+    },
+    "ReadingOrder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_group_id",
+        "groups"
+      ],
+      "properties": {
+        "root_group_id": {
+          "type": "string",
+          "pattern": "^g_[a-z0-9_]{2,48}$"
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ReadingOrderGroup"
+          }
+        }
+      }
+    },
+    "SectionNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section_id",
+        "parent_section_id",
+        "level",
+        "title",
+        "heading_block_id",
+        "breadcrumb"
+      ],
+      "properties": {
+        "section_id": {
+          "type": "string",
+          "pattern": "^sec_[0-9]{3,6}$"
+        },
+        "parent_section_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sec_[0-9]{3,6}$"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "heading_block_id": {
+          "type": "string",
+          "pattern": "^b_[0-9]{4,8}$"
+        },
+        "breadcrumb": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
