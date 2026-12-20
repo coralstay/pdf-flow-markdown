@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-20'
 ---
 
 # 표준 기계 실측 검증 리포트 (`coralstay/pdf-flow-markdown`)
@@ -21,14 +21,17 @@ updated_date: '2026-12-19'
 | :--- | :--- |
 | **대상 저장소** | `coralstay/pdf-flow-markdown` |
 | **프로젝트 유형** | `cli_engine` |
-| **종합 판정** | **`PASS`** (`0/0` 스냅샷 통과) |
-| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `7d57dd669b74999d...`) |
+| **종합 판정** | **`PASS`** (`2/2` 스냅샷 통과) |
+| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `f71b6d5a1e18c8de...`) |
 | **증거 매니페스트 (`evidence.v1.json`)** | `docs/docsync/evidence.v1.json` |
 | **구 포맷 아카이브 (`.legacy`)** | `docs/.legacy` |
 
 ## 2. 기계 실측 스냅샷 (`snapshot_report` · 원시 파일 재파싱 봉인)
 
-- *(원시 스냅샷 수집기 없음 — 프로젝트 문서 매트릭스 및 포맷 검증 모드)*
+| 검증 항목 | 판정 | 출처 | 기계 추출 수치 | 원시 경로 | `SHA-256` |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | `collected` | 발견 0건 | `docs/docsync/raw/gitleaks.json` | `37517e5f3dc66819...` |
+| **flow.ir.v1 스키마·불변식·채점 하네스·보안 가드 단위 테스트 (unittest)** | `PASS` | `collected` | 16/16 통과 (3 스위트) | `docs/docsync/raw/unittest.junit.xml` | `0cd60bd0fe262a17...` |
 
 ## 3. 재현 및 무결성 검증 명령
 
