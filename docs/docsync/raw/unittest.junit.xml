@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="test_eval_benchmark.EvalFlowBenchmarkTest" tests="5" failures="0" errors="0" skipped="0">
+    <testcase classname="test_eval_benchmark.EvalFlowBenchmarkTest" name="test_detects_broken_cross_page_stitch_and_corrupted_table" />
+    <testcase classname="test_eval_benchmark.EvalFlowBenchmarkTest" name="test_detects_leaked_furniture_header_in_body" />
+    <testcase classname="test_eval_benchmark.EvalFlowBenchmarkTest" name="test_detects_swapped_two_column_reading_order" />
+    <testcase classname="test_eval_benchmark.EvalFlowBenchmarkTest" name="test_formula_score_works_when_formula_blocks_exist" />
+    <testcase classname="test_eval_benchmark.EvalFlowBenchmarkTest" name="test_identical_prediction_scores_perfect" />
+  </testsuite>
+  <testsuite name="test_flow_schema.FlowIrSchemaContractTest" tests="9" failures="0" errors="0" skipped="0">
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_rejects_asymmetric_or_backward_continuation_inv09" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_rejects_broken_section_tree_and_unknown_properties_and_nonstandard_role" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_rejects_furniture_leaked_into_reading_order_inv06" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_rejects_invalid_bbox_and_host_path_and_crlf_inv03_04_05" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_rejects_missing_review_reason_and_failed_page_reason_inv02_10" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_rejects_non_contiguous_ordered_indices_inv08" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_rejects_orphan_and_duplicate_body_blocks_inv07" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_sample_two_column_crosspage_fixture_passes" />
+    <testcase classname="test_flow_schema.FlowIrSchemaContractTest" name="test_schema_enforces_draft_2020_12_strict_objects_and_verified_standards" />
+  </testsuite>
+  <testsuite name="test_guards.GuardContractTest" tests="2" failures="0" errors="0" skipped="0">
+    <testcase classname="test_guards.GuardContractTest" name="test_agent_guard_blocks_no_verify_https_and_main_push" />
+    <testcase classname="test_guards.GuardContractTest" name="test_pre_push_blocks_https_main_and_copyrighted_pdfs" />
+  </testsuite>
+</testsuites>

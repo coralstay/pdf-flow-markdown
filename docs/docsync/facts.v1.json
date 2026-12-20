@@ -4,5 +4,29 @@
   "overall_status": "PASS",
   "repository": "coralstay/pdf-flow-markdown",
   "schema_version": 1,
-  "snapshots": []
+  "snapshots": [
+    {
+      "id": "gitleaks",
+      "kind": "security_findings.v1",
+      "metrics": {
+        "findings": 0
+      },
+      "status": "PASS",
+      "title": "비밀 키 유출 감사 (gitleaks)"
+    },
+    {
+      "id": "unittest_suite",
+      "kind": "test_suite.v1",
+      "metrics": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 16,
+        "skipped": 0,
+        "suites": 3,
+        "tests": 16
+      },
+      "status": "PASS",
+      "title": "flow.ir.v1 스키마·불변식·채점 하네스·보안 가드 단위 테스트 (unittest)"
+    }
+  ]
 }

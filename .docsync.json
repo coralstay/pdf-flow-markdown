@@ -26,5 +26,19 @@
   "facts_output": "docs/docsync/facts.v1.json",
   "evidence_output": "docs/docsync/evidence.v1.json",
   "verification_doc": "docs/docsync/VERIFICATION.md",
-  "legacy_dir": "docs/.legacy"
+  "legacy_dir": "docs/.legacy",
+  "raw_collectors": [
+    {
+      "id": "unittest_suite",
+      "parser": "junit_file",
+      "raw_path": "docs/docsync/raw/unittest.junit.xml",
+      "title": "flow.ir.v1 스키마·불변식·채점 하네스·보안 가드 단위 테스트 (unittest)"
+    },
+    {
+      "id": "gitleaks",
+      "parser": "gitleaks_json",
+      "raw_path": "docs/docsync/raw/gitleaks.json",
+      "title": "비밀 키 유출 감사 (gitleaks)"
+    }
+  ]
 }

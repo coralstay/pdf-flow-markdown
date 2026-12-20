@@ -1,6 +1,21 @@
 {
-  "entries": [],
-  "facts_sha256": "7d57dd669b74999d91522305033ec4b16bad03f05e20164495ed7dde437dc81b",
+  "entries": [
+    {
+      "id": "gitleaks",
+      "parser": "gitleaks_json",
+      "raw_path": "docs/docsync/raw/gitleaks.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "source": "collected"
+    },
+    {
+      "id": "unittest_suite",
+      "parser": "junit_file",
+      "raw_path": "docs/docsync/raw/unittest.junit.xml",
+      "sha256": "0cd60bd0fe262a17b6ba73992a96cbb917d6d15fcafd72e9780809a5779e6bf3",
+      "source": "collected"
+    }
+  ],
+  "facts_sha256": "f71b6d5a1e18c8de7c1cb32e0cfdd722ee54f0b1687ed0434f63a42c73a6c46c",
   "repository": "coralstay/pdf-flow-markdown",
   "schema_version": 1
 }
