@@ -1,17 +1,17 @@
 ---
 title: README
-description: 'coralstay/pdf-flow-markdown — 이미지 기반 PDF에서 사람 기준 문맥의 흐름을 보존해 포터블 마크다운으로 변환하기 위한 표준 메타데이터 규격·통제 평가·변환 도구'
+description: 'coralstay/pdf-flow-markdown (개발 진행 중) — 이미지 기반 PDF에서 사람 기준 문맥의 흐름을 보존해 포터블 마크다운으로 변환하기 위한 표준 메타데이터 규격·통제 평가·변환 도구'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-22'
 ---
 
 # pdf-flow-markdown
 
-- **소개**: 이미지 기반 PDF(스캔·래스터 기술 서적 및 공식 문서)에서 사람 기준 읽기 흐름(`Reading Flow`)을 보존해 표준 중간 표현(`flow.ir.v1`)과 결정론적 포터블 마크다운(`pmd.v2`, `.pmd.md`)으로 변환하기 위한 표준 규격·통제 평가·변환 엔진 저장소입니다.
-- **실측 · 특징**: 1·2단계 규격 확정 및 3단계 통제 실험 설계 완료(라이브 엔진 실측 대기), `flow.ir.v1` JSON Schema (`Draft 2020-12`, 12대 불변식 `INV-01`~`INV-12`), 무의존 Python 단위 테스트 16건 통과, `source-header --strict`·`gitleaks`·저작권 PDF 3중 차단 가드 적용.
+- **소개**: 이미지 기반 PDF(스캔·래스터 기술 서적 및 공식 문서)에서 사람 기준 읽기 흐름(`Reading Flow`)을 보존해 표준 중간 표현(`flow.ir.v1`)과 결정론적 포터블 마크다운(`pmd.v2`, `.pmd.md`)으로 변환하기 위해 만들고 있는 표준 규격·통제 평가·변환 엔진 저장소입니다**(미완성 · 개발 진행 중 — 현재 1·2단계 규격과 3단계 통제 비교 실험 설계까지 완료되었으며, 라이브 엔진 실측과 코어 변환 구현을 진행 중입니다)**.
+- **실측 · 특징**: 개발 진행 중(1·2단계 규격 확정 및 3단계 통제 실험 설계 완료, 라이브 엔진 실측 및 코어 변환 구현 대기), `flow.ir.v1` JSON Schema (`Draft 2020-12`, 12대 불변식 `INV-01`~`INV-12`), 무의존 Python 단위 테스트 16건 통과, `source-header --strict`·`gitleaks`·저작권 PDF 3중 차단 가드 적용.
 - **설치 · CLI**: [CLI 계약 · 스키마](docs/cli-contract.md) · [`spec/flow.ir.v1.schema.json`](spec/flow.ir.v1.schema.json) · [`scripts/validate_flow_ir.py`](scripts/validate_flow_ir.py) · [`scripts/eval_flow_benchmark.py`](scripts/eval_flow_benchmark.py)
 - **설계 · 운영 문서**: [문제 정의·요구사항](docs/00-problem-and-requirements.md) · [아키텍처 (ADR-0001)](docs/adr/0001-reading-flow-standards-and-ir-schema.md) · [CI/CD·검증 가이드](docs/cicd-guide.md) · [보안·저작권 경계](docs/security-boundary.md) · [전체 문서](docs/README.md)
 - **실측 · 근거**: [통제 비교 실험 설계 (ADR-0002)](docs/adr/0002-evaluation-benchmark-and-engine-comparison.md) · [실측 리포트](docs/docsync/VERIFICATION.md) · [참고 자료](references/README.md)
