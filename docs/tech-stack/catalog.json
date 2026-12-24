@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "repo": "pdf-flow-markdown",
+  "license": "Apache-2.0",
+  "created_date": "2026-12-24",
+  "updated_date": "2026-12-24",
+  "overview_title": "pdf-flow-markdown 기술 스택 · 공식 문서 · 표준·오픈소스 추적 허브",
+  "overview_description": "pdf-flow-markdown의 flow.ir.v1 JSON Schema, pmd.v2 포터블 마크다운 규격, 채점 하네스 및 보안·CI 정합성 전 기술 스택 추적 지도",
+  "related_docs": [
+    {
+      "label": "문제 정의 및 요구사항",
+      "path": "../00-problem-and-requirements.md"
+    },
+    {
+      "label": "ADR-0001 읽기 흐름 표준 및 IR 스키마",
+      "path": "../adr/0001-reading-flow-standards-and-ir-schema.md"
+    },
+    {
+      "label": "CLI 계약",
+      "path": "../cli-contract.md"
+    },
+    {
+      "label": "보안 및 저작권 경계",
+      "path": "../security-boundary.md"
+    }
+  ],
+  "domains": [
+    {
+      "id": "01-spec-and-harness",
+      "filename": "01-spec-and-harness.md",
+      "title": "01. flow.ir.v1 규격 · 포터블 마크다운 · Python 채점 하네스",
+      "summary": "Python 3.9+ 표준 라이브러리 검증기·벤치마크 채점 하네스, JSON Schema Draft 2020-12 flow.ir.v1 계약, CommonMark/pmd.v2 규격, unittest 스위트"
+    },
+    {
+      "id": "02-ci-security-and-governance",
+      "filename": "02-ci-security-and-governance.md",
+      "title": "02. 지속적 통합(CI) · 보안 스캔 · 문서 일관성",
+      "summary": "GitHub Actions CI·actionlint, Gitleaks 비밀 스캔, docsync v2.1 및 source-header 엄격 검증 계층"
+    }
+  ],
+  "technologies": [
+    {
+      "id": "python-stdlib-harness",
+      "domain": "01-spec-and-harness",
+      "name": "Python 3.9+ Standard Library (IR Validator & Benchmark Harness)",
+      "version": "Python 3.9+ (외부 의존성 0개)",
+      "category": "규격 검증 · 채점 하네스",
+      "role": "flow.ir.v1 12대 불변식(INV-01~INV-12) 검증기와 읽기 흐름 벤치마크 채점 하네스를 외부 패키지 없이 실행",
+      "official_doc_root": "https://docs.python.org/3/library/index.html",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/python/cpython",
+      "oss_ref": "v3.12.8",
+      "used_in": [
+        {
+          "path": "scripts/validate_flow_ir.py",
+          "note": "flow.ir.v1 스키마 및 12대 불변식 오프라인 검증기"
+        },
+        {
+          "path": "scripts/eval_flow_benchmark.py",
+          "note": "읽기 흐름 보존 정확도 채점 하네스"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Python Standard Library",
+          "url": "https://docs.python.org/3/library/index.html",
+          "principle": "외부 패키지 의존 없이 스키마·불변식·채점 하네스를 결정론적으로 실행"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "python/cpython v3.12.8 태그",
+          "url": "https://github.com/python/cpython/releases/tag/v3.12.8",
+          "note": "CI 기준 Python 런타임 태그"
+        }
+      ]
+    },
+    {
+      "id": "json-schema-2020-12",
+      "domain": "01-spec-and-harness",
+      "name": "JSON Schema Draft 2020-12 (flow.ir.v1)",
+      "version": "Draft 2020-12 · flow.ir.v1",
+      "category": "중간 표현 계약 스키마",
+      "role": "이미지 기반 PDF의 블록·다단·페이지 넘김 읽기 순서를 표현하는 flow.ir.v1 기계 판독 스키마 정본 정의",
+      "official_doc_root": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "spec/flow.ir.v1.schema.json",
+          "note": "flow.ir.v1 공식 JSON Schema 정본"
+        },
+        {
+          "path": "docs/adr/0001-reading-flow-standards-and-ir-schema.md",
+          "note": "국제·실무 표준과 flow.ir.v1 매핑 설계 결정"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "JSON Schema 2020-12 Core",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "principle": "명시적 타입·필수 필드·추가 속성 차단으로 중간 표현 계약 강제"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "commonmark-pmd-v2",
+      "domain": "01-spec-and-harness",
+      "name": "CommonMark & Portable Markdown (pmd.v2)",
+      "version": "CommonMark 0.31.2 · pmd.v2",
+      "category": "출력 문서 표준",
+      "role": "flow.ir.v1에서 결정론적 포터블 마크다운(.pmd.md)으로 직렬화하기 위한 표준 문법·머리말 규약 정의",
+      "official_doc_root": "https://spec.commonmark.org/0.31.2/",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "docs/adr/0001-reading-flow-standards-and-ir-schema.md",
+          "note": "pmd.v2 포터블 마크다운 규격 및 결정론적 렌더링 기준"
+        },
+        {
+          "path": "docs/cli-contract.md",
+          "note": "CLI 입출력 계약 및 오류 규격"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "CommonMark 0.31.2 Specification",
+          "url": "https://spec.commonmark.org/0.31.2/",
+          "principle": "모호함 없는 마크다운 구문 규칙으로 도구 간 일관된 렌더링 보장"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "python-unittest-guards",
+      "domain": "01-spec-and-harness",
+      "name": "Python unittest (Schema · Benchmark · Guard Suites)",
+      "version": "Python stdlib unittest",
+      "category": "단위 · 회귀 검증",
+      "role": "flow.ir.v1 스키마·불변식, 채점 하네스, 저작권·헤더 보안 가드를 단위 테스트로 자동 검증",
+      "official_doc_root": "https://docs.python.org/3/library/unittest.html",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "scripts/test_flow_schema.py",
+          "note": "flow.ir.v1 스키마·불변식 단위 테스트"
+        },
+        {
+          "path": "scripts/test_eval_benchmark.py",
+          "note": "채점 하네스 단위 테스트"
+        },
+        {
+          "path": "scripts/test_guards.py",
+          "note": "저작권 바이너리·헤더 가드 테스트"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "unittest Test Discovery",
+          "url": "https://docs.python.org/3/library/unittest.html",
+          "principle": "외부 러너 없이 scripts/test_*.py 전수 실행"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "github-actions-actionlint",
+      "domain": "02-ci-security-and-governance",
+      "name": "GitHub Actions & actionlint",
+      "version": "ubuntu-24.04 · SHA-pinned · actionlint v1.7.12",
+      "category": "지속적 통합 · 워크플로 정적 검사",
+      "role": "매 PR마다 스키마·채점 하네스·저작권 파일 차단·actionlint SHA-256 검증을 자동 실행",
+      "official_doc_root": "https://docs.github.com/en/actions",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/rhysd/actionlint",
+      "oss_ref": "v1.7.12",
+      "workflow_actions": [
+        "actions/checkout"
+      ],
+      "used_in": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "note": "Gitleaks·actionlint·저작권 가드·unittest·docsync 통합 CI"
+        },
+        {
+          "path": "Makefile",
+          "note": "로컬 hooks·lint·test·security 진입점"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "GitHub Actions Security Hardening",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "principle": "40자 커밋 SHA 고정 및 최소 권한(contents: read) 적용"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "rhysd/actionlint v1.7.12 릴리스 태그",
+          "url": "https://github.com/rhysd/actionlint/releases/tag/v1.7.12",
+          "note": "CI에서 SHA-256 검증 후 실행하는 actionlint 기준 버전"
+        }
+      ]
+    },
+    {
+      "id": "gitleaks",
+      "domain": "02-ci-security-and-governance",
+      "name": "Gitleaks Secret Scan",
+      "version": "gitleaks-action v3.0.0 (SHA pinned)",
+      "category": "비밀 유출 차단",
+      "role": "전체 Git 이력과 로컬 작업 트리에서 API 키·토큰·개인키 유출을 fail-closed 차단",
+      "official_doc_root": "https://github.com/gitleaks/gitleaks",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/gitleaks/gitleaks",
+      "oss_ref": "v8.30.1",
+      "workflow_actions": [
+        "gitleaks/gitleaks-action"
+      ],
+      "used_in": [
+        {
+          "path": ".gitleaks.toml",
+          "note": "저장소 전용 비밀 탐지 규칙 및 허용 경계 설정"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "note": "전체 Git 이력 Gitleaks 검사 스텝"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Gitleaks Configuration",
+          "url": "https://github.com/gitleaks/gitleaks",
+          "principle": "정규식·엔트로피 기반 커밋 이력 비밀 유출 차단"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "gitleaks/gitleaks v8.30.1 태그",
+          "url": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1",
+          "note": "비밀 스캔 엔진 기준 릴리스"
+        }
+      ]
+    },
+    {
+      "id": "docsync-source-header",
+      "domain": "02-ci-security-and-governance",
+      "name": "docsync v2.1 & source-header",
+      "version": "docsync v2.1.0 (72af3e402252) · source-header",
+      "category": "문서 일관성 · 헤더 정적 린트",
+      "role": "cli_engine 필수 문서 매트릭스·원시 JUnit/Gitleaks 재파싱·YAML 4절 헤더 정합성을 강제",
+      "official_doc_root": "https://github.com/coralstay/docsync",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/coralstay/docsync",
+      "oss_ref": "72af3e40225236dafcda09ea668db8650ca8585f",
+      "workflow_actions": [
+        "coralstay/docsync/actions/check"
+      ],
+      "used_in": [
+        {
+          "path": ".docsync.json",
+          "note": "cli_engine 매니페스트 및 unittest/gitleaks 원시 수집기 정의"
+        },
+        {
+          "path": "scripts/guard_source_header_edit.py",
+          "note": "YAML 머리말 및 4절 주석 가드 스크립트"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "docsync Offline Check Action",
+          "url": "https://github.com/coralstay/docsync",
+          "principle": "원시 테스트·보안 JSON/XML 재파싱으로 문서 드리프트 차단"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "coralstay/docsync 고정 커밋 72af3e402252",
+          "url": "https://github.com/coralstay/docsync/tree/72af3e40225236dafcda09ea668db8650ca8585f",
+          "note": "CI 복합 액션 고정 커밋"
+        }
+      ]
+    }
+  ]
+}
