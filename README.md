@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
 # pdf-flow-markdown
@@ -13,7 +13,7 @@ updated_date: '2026-12-19'
 - **소개**: 이미지 기반 PDF(스캔·래스터 기술 서적 및 공식 문서)에서 사람 기준 읽기 흐름(`Reading Flow`)을 보존해 표준 중간 표현(`flow.ir.v1`)과 결정론적 포터블 마크다운(`pmd.v2`, `.pmd.md`)으로 변환하기 위한 표준 규격·통제 평가·변환 엔진 저장소입니다.
 - **실측 · 특징**: 1·2단계 규격 확정 및 3단계 통제 실험 설계 완료(라이브 엔진 실측 대기), `flow.ir.v1` JSON Schema (`Draft 2020-12`, 12대 불변식 `INV-01`~`INV-12`), 무의존 Python 단위 테스트 16건 통과, `source-header --strict`·`gitleaks`·저작권 PDF 3중 차단 가드 적용.
 - **설치 · CLI**: [CLI 계약 · 스키마](docs/cli-contract.md) · [`spec/flow.ir.v1.schema.json`](spec/flow.ir.v1.schema.json) · [`scripts/validate_flow_ir.py`](scripts/validate_flow_ir.py) · [`scripts/eval_flow_benchmark.py`](scripts/eval_flow_benchmark.py)
-- **설계 · 운영 문서**: [문제 정의·요구사항](docs/00-problem-and-requirements.md) · [아키텍처 (ADR-0001)](docs/adr/0001-reading-flow-standards-and-ir-schema.md) · [CI/CD·검증 가이드](docs/cicd-guide.md) · [보안·저작권 경계](docs/security-boundary.md) · [전체 문서](docs/README.md)
+- **설계 · 운영 문서**: [문제 정의·요구사항](docs/00-problem-and-requirements.md) · [아키텍처 (ADR-0001)](docs/adr/0001-reading-flow-standards-and-ir-schema.md) · [CI/CD·검증 가이드](docs/cicd-guide.md) · [보안·저작권 경계](docs/security-boundary.md) · [전체 문서](docs/README.md) · [기술 스택 7종 추적 허브](docs/tech-stack/README.md)
 - **실측 · 근거**: [통제 비교 실험 설계 (ADR-0002)](docs/adr/0002-evaluation-benchmark-and-engine-comparison.md) · [실측 리포트](docs/docsync/VERIFICATION.md) · [참고 자료](references/README.md)
 
 ## 1. 핵심 구조
@@ -65,6 +65,7 @@ python3 scripts/eval_flow_benchmark.py \
 | 3단계 | [ADR-0002: 통제 비교 실험 설계](docs/adr/0002-evaluation-benchmark-and-engine-comparison.md) | 설계 완료 (실측 대기) | 사전 등록 가설(`H1~H4`), `Apple M1 8 GiB` 게이트, 후보 5종 비교 설계 |
 | 계약 · 운영 | [CLI 계약](docs/cli-contract.md) · [CI/CD 가이드](docs/cicd-guide.md) · [보안 경계](docs/security-boundary.md) | 활성 | 스크립트 입출력 계약, 로컬·원격 검증 게이트, 저작권 3중 차단 정책 |
 | 색인 · 근거 | [전체 문서 지도](docs/README.md) · [실측 리포트](docs/docsync/VERIFICATION.md) · [참고 자료](references/README.md) | 활성 | 1~6단계 전체 문서 목록, `docsync` 검증 요약, 5계층 표준 출처 |
+| 기술 추적 | [기술 스택 7종 추적 허브](docs/tech-stack/README.md) | 활성 | 7종 기술 스택·공식 문서·표준/오픈소스 추적 지도 |
 
 ## 5. 적용 경계 및 라이선스
 
